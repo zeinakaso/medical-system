@@ -70,3 +70,30 @@ Route::get('/vitalSign/user/{userId}', [VitalSignController::class, 'getByUserId
 Route::get('/doctor/patients', [TreatmentPlanController::class, 'LinkedPatient']);
 
 
+//===========================massaging
+use App\Http\Controllers\Api\Conversation\ConversationController;
+
+Route::middleware('auth:api')->group(function () {
+    Route::get('/conversations', [ConversationController::class, 'index']);
+});
+
+use App\Http\Controllers\Api\Message\MessageController;
+
+Route::middleware('auth:api')->group(function () {
+    Route::get('/conversations/{id}/messages', [MessageController::class, 'index']);
+});
+
+Route::middleware('auth:api')->group(function () {
+    Route::post('/conversations/{id}/messages', [MessageController::class, 'store']);
+});
+
+Route::middleware('auth:api')->group(function () {
+    Route::get('/conversations/{id}/unread', [MessageController::class, 'unreadCount']);
+});
+
+Route::middleware('auth:api')->group(function () {
+    Route::post('/conversations/{id}/mark-as-read', [MessageController::class, 'markAsRead']);
+});
+
+Route::put('/messages/{id}', [MessageController::class, 'update']);
+Route::delete('/messages/{id}', [MessageController::class, 'destroy']);

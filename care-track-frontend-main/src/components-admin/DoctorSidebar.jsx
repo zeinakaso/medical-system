@@ -60,7 +60,7 @@
 
 /* eslint-disable no-unused-vars */
 import React from "react";
-import { Users, Bell, BarChart3, X } from "lucide-react";
+import { Users, Bell, BarChart3, X, MessageSquareShareIcon } from "lucide-react";
 import { NavLink } from "react-router-dom";
 
 export default function DoctorSidebar({ isOpen, toggleSidebar }) {
@@ -116,20 +116,23 @@ export default function DoctorSidebar({ isOpen, toggleSidebar }) {
 
           {/* PATIENTS */}
           <NavLink
-            to="/doctor/patients"
-            className={({ isActive }) =>
-              `${linkClass}
-              ${
-                isActive
-                  ? "bg-gradient-to-r from-sky-500 to-cyan-500 text-white shadow-lg scale-[1.03]"
-                  : "text-gray-700 hover:bg-sky-50 hover:translate-x-1"
-              }`
-            }
-          >
-            <span className="absolute left-0 w-1 h-0 bg-cyan-400 rounded-full transition-all duration-300 group-hover:h-full" />
-            <Users size={18} />
-            My Patients
-          </NavLink>
+  to="/doctor/patients"
+  end
+  className={({ isActive }) =>
+    `${linkClass}
+    ${
+      isActive || window.location.pathname === "/doctor"
+        ? "bg-gradient-to-r from-sky-500 to-cyan-500 text-white shadow-lg scale-[1.03]"
+        : "text-gray-700 hover:bg-sky-50 hover:translate-x-1"
+    }`
+  }
+>
+  <span className="absolute left-0 w-1 h-0 bg-cyan-400 rounded-full transition-all duration-300 group-hover:h-full" />
+
+  <Users size={18} />
+
+  My Patients
+</NavLink>
 
           {/* ANALYTICS */}
           <NavLink
@@ -163,6 +166,22 @@ export default function DoctorSidebar({ isOpen, toggleSidebar }) {
             <span className="absolute left-0 w-1 h-0 bg-cyan-400 rounded-full transition-all duration-300 group-hover:h-full" />
             <Bell size={18} />
             Notifications
+          </NavLink>
+
+          <NavLink
+            to="chat"
+            className={({ isActive }) =>
+              `${linkClass}
+              ${
+                isActive
+                  ? "bg-gradient-to-r from-sky-500 to-cyan-500 text-white shadow-lg scale-[1.03]"
+                  : "text-gray-700 hover:bg-sky-50 hover:translate-x-1"
+              }`
+            }
+          >
+            <span className="absolute left-0 w-1 h-0 bg-cyan-400 rounded-full transition-all duration-300 group-hover:h-full" />
+            <MessageSquareShareIcon size={18} />
+            Messages
           </NavLink>
 
         </nav>

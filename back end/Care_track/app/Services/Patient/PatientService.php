@@ -5,10 +5,10 @@ namespace App\Services\Patient;
 use Exception;
 use App\Models\Doctor;
 use App\Models\Patient;
+use App\Models\Conversation;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\DB;
 use App\Services\Result\ServiceResult;
-
-
 
 class PatientService
 {
@@ -31,31 +31,50 @@ class PatientService
         }
     }
 
-
-
-
-
-
     public function assignDoctors(Patient $patient, array $doctorIds)
     {
         try {
-            $validDoctorIds = Doctor::whereIn('id', $doctorIds)->pluck('id')->toArray();
 
-$patient->doctors()->sync($validDoctorIds);
-            $doctors = Doctor::with('user')->whereIn('id', $validDoctorIds)->get();
+            $validDoctorIds = Doctor::whereIn('id', $doctorIds)
+                ->pluck('id')
+                ->toArray();
+
+            DB::transaction(function () use ($patient, $validDoctorIds) {
+
+    // 1. الأطباء الحاليين قبل التعديل
+    $oldDoctorIds = $patient->doctors()->pluck('doctor_id')->toArray();
+
+    // 2. تحديث العلاقات
+    $patient->doctors()->sync($validDoctorIds);
+
+    // 3. إنشاء المحادثات الجديدة
+    foreach ($validDoctorIds as $doctorId) {
+        Conversation::firstOrCreate([
+            'doctor_id' => $doctorId,
+            'patient_id' => $patient->id,
+        ]);
+    }
+
+    // 4. حذف المحادثات القديمة غير المرتبطة
+    Conversation::where('patient_id', $patient->id)
+        ->whereIn('doctor_id', array_diff($oldDoctorIds, $validDoctorIds))
+        ->delete();
+});
+
+            $doctors = Doctor::with('user')
+                ->whereIn('id', $validDoctorIds)
+                ->get();
 
             return new ServiceResult(true, [
                 'patient' => $patient->load('user'),
                 'doctors' => $doctors,
             ]);
+
         } catch (Exception $e) {
             Log::error('Failed to assign doctors: ' . $e->getMessage());
             return new ServiceResult(false, null, "Error: Failed to assign doctors");
         }
     }
-
-
-
 
     public function update(Patient $patient, array $data)
     {
@@ -74,8 +93,6 @@ $patient->doctors()->sync($validDoctorIds);
         }
     }
 
-
-
     public function delete(Patient $patient)
     {
         try {
@@ -83,9 +100,12 @@ $patient->doctors()->sync($validDoctorIds);
             if (!$patient) {
                 return new ServiceResult(false, null, "patient not found");
             }
+
             $patient->doctors()->detach();
             $patient->delete();
+
             return new ServiceResult(true, $patient);
+
         } catch (Exception $e) {
             Log::error('Failed to delete patient: ' . $e->getMessage());
             return new ServiceResult(false, null, "Error:Faild to delete patient");

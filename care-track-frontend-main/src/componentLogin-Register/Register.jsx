@@ -1,8 +1,4 @@
-
-// *******************************************************
-
 import { useNavigate } from "react-router-dom";
-
 import { useState, useEffect } from "react";
 import {
   Mail,
@@ -13,175 +9,222 @@ import {
   Moon,
   Sun,
   HeartPulse,
+  ArrowLeft,
+  Home,
 } from "lucide-react";
 
-const roleContent = {
-  Patient: "Create a patient account to track your health records.",
-  Doctor: "Register as a doctor to manage and monitor patients.",
-  Admin: "Admin access for system and user management.",
-  Caregiver: "Support and follow up on a loved one’s health.",
-};
-
 export default function Register() {
-  const [role, setRole] = useState("Patient");
   const [dark, setDark] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
 
-
   const navigate = useNavigate();
 
-  /* Dark mode for Tailwind v4 */
   useEffect(() => {
     document.documentElement.classList.toggle("dark", dark);
   }, [dark]);
 
   return (
-    <div className="relative min-h-screen flex items-center justify-center bg-gray-100 dark:bg-gray-900 overflow-hidden transition-colors duration-300">
+    <div className="relative min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-50 via-white to-blue-50 dark:from-gray-900 dark:via-gray-900 dark:to-black overflow-hidden">
 
-      {/* Background subtle shapes */}
-      <div className="absolute -top-40 -left-40 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl" />
-      <div className="absolute bottom-[-150px] right-[-150px] w-[500px] h-[500px] bg-purple-500/10 rounded-full blur-3xl" />
+      {/* BACKGROUND BLOBS */}
+      <div className="absolute -top-40 -left-40 w-[500px] h-[500px] bg-cyan-400/10 rounded-full blur-3xl" />
+      <div className="absolute bottom-[-120px] right-[-120px] w-[500px] h-[500px] bg-blue-500/10 rounded-full blur-3xl" />
 
-      {/* Floating Card */}
-      <div className="relative z-10 w-full max-w-lg mx-4 backdrop-blur-xl bg-white/90 dark:bg-gray-800/90 border border-white/20 rounded-3xl shadow-2xl p-8 transition-all duration-500 hover:scale-[1.02]">
+      {/* HOME BUTTON */}
+<button
+        onClick={() => navigate("/")}
+        className="
+          fixed top-5 left-5 z-50
+          w-12 h-12 rounded-2xl
+          bg-white/70 backdrop-blur-xl
+          border border-white/40
+          shadow-xl
+          flex items-center justify-center
+          hover:scale-110
+          hover:bg-white
+          transition-all duration-300
+        "
+      >
+        <ArrowLeft size={18} className="text-sky-600" />
+      </button>
 
-        {/* Dark Mode Toggle */}
-        <div className="flex justify-end mb-4">
-          <button
-            onClick={() => setDark(!dark)}
-            className="p-2 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700 transition"
-          >
-            {dark ? <Sun size={18} /> : <Moon size={18} />}
-          </button>
-        </div>
 
-        {/* Logo */}
-        <div className="flex items-center justify-center gap-3 mb-4">
-          <HeartPulse size={36} className="text-blue-600 animate-pulse" />
-          <h1 className="text-3xl font-bold text-gray-800 dark:text-white">
-            Care<span className="text-blue-600">Track</span>
-          </h1>
-        </div>
+      {/* CARD */}
+      <div className="relative z-10 w-full max-w-md mx-4">
 
-        {/* Title */}
-        <h2 className="text-xl font-semibold text-center text-gray-800 dark:text-white">
-          Create Your Account
-        </h2>
-        <p className="text-sm text-center text-gray-500 dark:text-gray-400 mb-6">
-          {roleContent[role]}
-        </p>
+        <div className="
+          bg-white/90 dark:bg-gray-800/90
+          backdrop-blur-2xl
+          border border-white/30 dark:border-gray-700
+          rounded-3xl
+          shadow-2xl
+          p-8
+        ">
 
-        {/* Role Selector */}
-        <div className="grid grid-cols-4 gap-2 mb-6">
-          {Object.keys(roleContent).map((r) => (
+          {/* DARK MODE */}
+          <div className="flex justify-end mb-4">
             <button
-              key={r}
-              onClick={() => setRole(r)}
-              className={`p-3 rounded-xl border text-xs font-medium transition transform hover:-translate-y-1
-                ${
-                  role === r
-                    ? "bg-blue-600 text-white border-blue-600"
-                    : "bg-white/70 dark:bg-gray-700 hover:bg-blue-50 dark:border-gray-600"
-                }`}
+              onClick={() => setDark(!dark)}
+              className="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-gray-700 transition"
             >
-              <User size={16} className="mx-auto mb-1" />
-              {r}
+              {dark ? <Sun size={18} /> : <Moon size={18} />}
             </button>
-          ))}
-        </div>
+          </div>
 
-        {/* Full Name */}
-        <div className="relative mb-4">
-          <User className="absolute top-1/2 -translate-y-1/2 left-3 text-gray-400" size={18} />
-          <input
-            type="text"
-            placeholder="Full name"
-            className="w-full pl-10 pr-3 py-3 border rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white focus:ring-2 focus:ring-blue-500 outline-none"
-          />
-        </div>
+          {/* LOGO */}
+          <div className="flex items-center justify-center gap-2 mb-4">
+            <HeartPulse size={34} className="text-blue-600 animate-pulse" />
+            <h1 className="text-2xl font-bold dark:text-white">
+              Care<span className="text-blue-600">Track</span>
+            </h1>
+          </div>
 
-        {/* Email */}
-        <div className="relative mb-4">
-          <Mail className="absolute top-1/2 -translate-y-1/2 left-3 text-gray-400" size={18} />
-          <input
-            type="email"
-            placeholder="Email address"
-            className="w-full pl-10 pr-3 py-3 border rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white focus:ring-2 focus:ring-blue-500 outline-none"
-          />
-        </div>
+          <h2 className="text-xl font-semibold text-center dark:text-white">
+            Create Account
+          </h2>
 
-        {/* Password */}
-        <div className="relative mb-4">
-          <Lock className="absolute top-1/2 -translate-y-1/2 left-3 text-gray-400" size={18} />
-          <input
-            type={showPassword ? "text" : "password"}
-            placeholder="Password"
-            className="w-full pl-10 pr-10 py-3 border rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white focus:ring-2 focus:ring-blue-500 outline-none"
-          />
+          <p className="text-sm text-center text-gray-500 dark:text-gray-400 mb-6">
+            Join us to manage your health easily
+          </p>
+
+          {/* NAME */}
+          <div className="relative mb-4">
+            <User className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={18} />
+            <input
+              type="text"
+              placeholder="Full name"
+              className="
+                w-full pl-10 pr-3 py-3
+                rounded-xl
+                border border-slate-200 dark:border-gray-700
+                bg-white dark:bg-gray-900
+                dark:text-white
+                outline-none
+                focus:ring-2 focus:ring-blue-500
+              "
+            />
+          </div>
+
+          {/* EMAIL */}
+          <div className="relative mb-4">
+            <Mail className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={18} />
+            <input
+              type="email"
+              placeholder="Email address"
+              className="
+                w-full pl-10 pr-3 py-3
+                rounded-xl
+                border border-slate-200 dark:border-gray-700
+                bg-white dark:bg-gray-900
+                dark:text-white
+                outline-none
+                focus:ring-2 focus:ring-blue-500
+              "
+            />
+          </div>
+
+          {/* PASSWORD */}
+          <div className="relative mb-4">
+            <Lock className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={18} />
+            <input
+              type={showPassword ? "text" : "password"}
+              placeholder="Password"
+              className="
+                w-full pl-10 pr-10 py-3
+                rounded-xl
+                border border-slate-200 dark:border-gray-700
+                bg-white dark:bg-gray-900
+                dark:text-white
+                outline-none
+                focus:ring-2 focus:ring-blue-500
+              "
+            />
+            <button
+              type="button"
+              onClick={() => setShowPassword(!showPassword)}
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400"
+            >
+              {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+            </button>
+          </div>
+
+          {/* CONFIRM PASSWORD */}
+          <div className="relative mb-6">
+            <Lock className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={18} />
+            <input
+              type={showConfirm ? "text" : "password"}
+              placeholder="Confirm password"
+              className="
+                w-full pl-10 pr-10 py-3
+                rounded-xl
+                border border-slate-200 dark:border-gray-700
+                bg-white dark:bg-gray-900
+                dark:text-white
+                outline-none
+                focus:ring-2 focus:ring-blue-500
+              "
+            />
+            <button
+              type="button"
+              onClick={() => setShowConfirm(!showConfirm)}
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400"
+            >
+              {showConfirm ? <EyeOff size={18} /> : <Eye size={18} />}
+            </button>
+          </div>
+
+          {/* BUTTON */}
           <button
-            type="button"
-            onClick={() => setShowPassword(!showPassword)}
-            className="absolute top-1/2 -translate-y-1/2 right-3 text-gray-400 hover:text-gray-600"
+            onClick={() => navigate("/")}
+            className="
+              w-full
+              py-3
+              rounded-xl
+              bg-gradient-to-r from-cyan-500 to-blue-600
+              text-white
+              font-semibold
+              shadow-lg
+              hover:scale-[1.02]
+              transition
+            "
           >
-            {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+            Create Account
           </button>
+
+          {/* LOGIN */}
+         <p className="text-center text-sm text-gray-500 dark:text-gray-400 mt-6">
+  Already have an account?
+
+  <span
+    onClick={() => navigate("/login")}
+    className="
+      ml-1
+      text-blue-600 dark:text-cyan-400
+      font-medium
+      cursor-pointer
+
+      relative
+      inline-block
+
+      after:content-['']
+      after:absolute
+      after:left-0
+      after:-bottom-0.5
+      after:w-0
+      after:h-[1.5px]
+      after:bg-blue-500
+
+      hover:after:w-full
+      after:transition-all after:duration-300
+    "
+  >
+    Sign in
+  </span>
+</p>
+
         </div>
-
-        {/* Confirm Password */}
-        <div className="relative mb-6">
-          <Lock className="absolute top-1/2 -translate-y-1/2 left-3 text-gray-400" size={18} />
-          <input
-            type={showConfirm ? "text" : "password"}
-            placeholder="Confirm password"
-            className="w-full pl-10 pr-10 py-3 border rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white focus:ring-2 focus:ring-blue-500 outline-none"
-          />
-          <button
-            type="button"
-            onClick={() => setShowConfirm(!showConfirm)}
-            className="absolute top-1/2 -translate-y-1/2 right-3 text-gray-400 hover:text-gray-600"
-          >
-            {showConfirm ? <EyeOff size={18} /> : <Eye size={18} />}
-          </button>
-        </div>
-
-        {/* Register Button */}
-        <button
-  onClick={() => {
-    // هنا ممكن تضيف منطق تسجيل المستخدم في الـ backend
-    // بعد تسجيل الحساب بنجاح نوجّه المستخدم حسب الدور
-    switch(role) {
-      case "Patient":
-        navigate("/patient"); // صفحة Dashboard المريض
-        break;
-      case "Doctor":
-        navigate("/doctor");  // صفحة Dashboard الطبيب
-        break;
-      case "Admin":
-        navigate("/admin");   // صفحة Dashboard الادمن
-        break;
-      case "Caregiver":
-        navigate("/caregiver"); // صفحة Dashboard الـ Caregiver
-        break;
-      default:
-        navigate("/");        // fallback للصفحة الرئيسية
-    }
-  }}
-  className="w-full bg-blue-600 text-white py-3 rounded-lg font-medium hover:bg-blue-700 transition transform hover:-translate-y-1"
->
-  Create Account
-</button>
-
-
-        {/* Login Redirect */}
-        <p className="text-center text-sm text-gray-600 dark:text-gray-400 mt-6">
-          Already have an account?
-          <span className="text-blue-500 hover:underline ml-1 cursor-pointer">
-            Sign in
-          </span>
-        </p>
       </div>
     </div>
   );
 }
-

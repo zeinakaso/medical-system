@@ -7,6 +7,7 @@ import Register from "./componentLogin-Register/Register";
 import Services from "./components/navHome/Services";
 import About from "./components/navHome/About";
 import Contact from "./components/navHome/Contact";
+import MedicalTips from "./components/navHome/MedicalTips";
 
 
 
@@ -36,7 +37,7 @@ import PatientAppointments from "./components/patient/PatientAppointments";
 import PatientNotifications from "./components/patient/PatientNotifications";
 import PatientMessages from "./components/patient/PatientMessages";
 import PatientReports from "./components/patient/PatientReports";
-
+import MedicalChatPage from "./pages/chat/MedicalChatPage";
 
 
 
@@ -61,7 +62,9 @@ import DoctorNotifications from "./components/doctor/DoctorNotifications";
 import DoctorPatients from "./components/DoctorHome.jsx";
 import Prescriptions from "./components/doctor/Prescriptions.jsx";
 import Reports from "./components/doctor/Reports.jsx";
-import Setting from "./components/navHome/Setting.jsx";
+
+import Setting from "./components-admin/Setting.jsx";
+import AdminContact from "./components-admin/Contact.jsx";
 
 function App() {
   return (
@@ -75,7 +78,12 @@ function App() {
         <Route path="/services" element={<Services />} />
         <Route path="/about" element={<About />} />
         <Route path="/contact" element={<Contact />} />
-        <Route path="/setting" element={<Setting />} />
+        <Route path="/MedicalTips" element={<MedicalTips />} />
+
+
+
+       <Route path="/setting" element={<Setting />} />
+       <Route path="/contact-us" element={<AdminContact />} />
 
         {/* Doctor */}
         <Route path="/doctor" element={<DoctorDashboard />}>
@@ -83,6 +91,7 @@ function App() {
     <Route path="/doctor/patients" element={<DoctorPatients />} />
     <Route path="/doctor/notifications" element={<DoctorNotifications />} />
     <Route path="analytics" element={<DoctorAnalytics />} />
+    <Route path="chat" element={<MedicalChatPage />} />
   </Route>
 
       
@@ -116,6 +125,10 @@ function App() {
   <Route path="history" element={<PatientHistory />} />
   <Route path="treatment" element={<PatientTreatment />} />
 
+    {/* المحادثات  */}
+
+  <Route path="chat" element={<MedicalChatPage />} />
+  
   {/* ⭐ الإضافات */}
   <Route path="appointments" element={<PatientAppointments />} />
   <Route path="notifications" element={<PatientNotifications />} />

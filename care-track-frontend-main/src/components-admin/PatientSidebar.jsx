@@ -330,6 +330,7 @@ import {
   HeartPulse,
   FileText,
   BarChart3,
+  MessageSquareShareIcon,
   X,
 } from "lucide-react";
 
@@ -394,10 +395,33 @@ export default function PatientSidebar({ isOpen, toggleSidebar }) {
         <nav className="flex flex-col gap-2">
 
           {[
-            { to: "/patient", icon: LayoutDashboard, label: "Dashboard", end: true },
-            { to: "/patient/vitals", icon: HeartPulse, label: "My Vitals" },
-            { to: "/patient/treatment", icon: FileText, label: "Treatment Plan" },
-            { to: "/patient/reports", icon: BarChart3, label: "Reports" },
+            {
+              to: "/patient",
+              icon: LayoutDashboard,
+              label: "Dashboard",
+              end: true,
+            },
+            {
+              to: "/patient/vitals",
+              icon: HeartPulse,
+              label: "My Vitals",
+            },
+            {
+              to: "/patient/treatment",
+              icon: FileText,
+              label: "Treatment Plan",
+            },
+            {
+              to: "/patient/reports",
+              icon: BarChart3,
+              label: "Reports",
+            },
+            {
+              to: "/patient/chat",
+              icon: MessageSquareShareIcon,
+              label: "Messages",
+            },
+
           ].map((item, i) => (
             <NavLink
               key={i}
@@ -440,17 +464,20 @@ export default function PatientSidebar({ isOpen, toggleSidebar }) {
                   </span>
 
                   {/* HOVER GLOW */}
-                  <span className="
-                    absolute inset-0 opacity-0 group-hover:opacity-100
-                    bg-gradient-to-r from-blue-50 to-transparent
-                    transition
-                  " />
+                  <span
+                    className="
+                      absolute inset-0 opacity-0 group-hover:opacity-100
+                      bg-gradient-to-r from-blue-50 to-transparent
+                      transition
+                    "
+                  />
                 </>
               )}
             </NavLink>
           ))}
 
         </nav>
+
       </aside>
     </>
   );
